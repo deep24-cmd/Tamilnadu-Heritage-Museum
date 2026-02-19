@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="மெய்நிகர் பயணம் - தமிழ்நாட்டின் வரலாற்றுச் சின்னங்களைக் கண்டுகளியுங்கள். Virtual Tour of Tamil Nadu Heritage.">
+    <title>மெய்நிகர் பயணம் | Virtual Tour - Tamil Nadu Heritage Museum</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.2">
+    <link rel="stylesheet" href="quiz_style.css?v=1.0">
+    <!-- Pannellum 360 Viewer -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    <!-- A-Frame for VR Experience -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <style>
+        .pnlm-container {
+            border-radius: 15px;
+            border: 4px solid var(--gold);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <h1>தமிழ்நாடு மெய்நிகர் பாரம்பரிய அருங்காட்சியகம்</h1>
+        </div>
+        <img src="assets/tn_logo.png" alt="Tamil Nadu Government Logo" class="header-logo">
+        <img src="assets/cm_logo.png" alt="Chief Minister Logo" class="header-logo-right">
+        <nav>
+            <a href="index.html" class="nav-btn" data-key="home">முகப்பு</a>
+            <a href="about.html" class="nav-btn" data-key="about">திட்டம் பற்றி</a>
+            <button id="quiz-btn-nav" class="nav-btn"
+                style="background:var(--gold); color:var(--nav-bg); border-color:white;">💡 Quiz</button>
+            <button id="lang-toggle" class="lang-btn">English</button>
+        </nav>
+    </header>
+
+    <main class="place-container">
+
+        <header class="place-header">
+            <h2 id="place-title">Loading...</h2>
+            <p id="place-subtitle" style="color: #666; font-style: italic;"></p>
+        </header>
+
+        <!-- Virtual Tour Viewer (Pannellum) -->
+        <section class="viewer-container" id="panorama" style="width: 100%; height: 400px;">
+            <!-- Pannellum will load here -->
+        </section>
+
+        <!-- Information Sections -->
+        <div class="info-section">
+            <h3 data-key="history">வரலாறு</h3>
+            <p id="place-history">Loading...</p>
+        </div>
+
+        <div class="info-section">
+            <h3 data-key="architecture">கட்டிடக்கலை</h3>
+            <p id="place-architecture">Loading...</p>
+        </div>
+
+        <div class="info-section">
+            <h3 data-key="cultural">கலாச்சாரச் சிறப்பு</h3>
+            <p id="place-cultural">Loading...</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <a href="index.html" class="action-btn secondary-btn">
+                <span>🏠</span> <span data-key="home">முகப்பு</span>
+            </a>
+            <button id="audio-btn" class="action-btn">
+                <span>🔊</span> <span data-key="audio_guide">ஆடியோ வழிகாட்டி</span>
+            </button>
+            <button id="vr-btn" class="action-btn" style="background-color: #673AB7;">
+                <span>🥽</span> <span data-key="vr_mode">VR அனுபவம்</span>
+            </button>
+            <a id="next-btn" href="#" class="action-btn">
+                <span data-key="next">அடுத்த இடம்</span> <span>➡️</span>
+            </a>
+        </div>
+
+        <!-- Related Places Section -->
+        <section class="related-section" style="margin-top: 50px;">
+            <h3 data-key="related_title" style="text-align: center; margin-bottom: 20px;">தொடர்புடைய இடங்கள் (Related
+                Places)</h3>
+            <div class="places-grid" id="related-grid">
+                <!-- Related places will be loaded here -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 தமிழ்நாடு மெய்நிகர் அருங்காட்சியகம்</p>
+    </footer>
+
+    <!-- AI Chatbot UI -->
+    <div class="ai-chatbot-container">
+        <div id="ai-chat-window" class="ai-chat-window">
+            <div class="ai-chat-header">
+                <h4 data-key="ai_guide_title">AI பாரம்பரிய வழிகாட்டி</h4>
+                <span id="ai-chat-close" class="ai-chat-close">&times;</span>
+            </div>
+            <div id="ai-chat-messages" class="ai-chat-messages">
+                <div class="message ai">வணக்கம்! நான் உங்கள் மெய்நிகர் வழிகாட்டி. இந்தத் தலம் பற்றி ஏதேனும் கேட்க
+                    வேண்டுமா? (Hello! Ask me anything about this heritage site.)</div>
+            </div>
+            <div class="ai-chat-input-area">
+                <input type="text" id="ai-chat-input" placeholder="கேள்வி கேளுங்கள்... (Ask a question...)">
+                <button id="ai-chat-send" class="ai-chat-send">➤</button>
+            </div>
+        </div>
+        <button id="ai-chat-toggle" class="ai-chat-btn" title="AI Heritage Guide">
+            <span>🤖</span>
+        </button>
+    </div>
+
+    <script src="script.js?v=1.2"></script>
+</body>
+
+</html>

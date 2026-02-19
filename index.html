@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="தமிழ்நாடு மெய்நிகர் பாரம்பரிய அருங்காட்சியகம் - பழந்தமிழர் கட்டிடக்கலை மற்றும் கலாச்சாரத்தை மெய்நிகர் முறையில் கண்டுகளியுங்கள். Virtual Heritage Museum of Tamil Nadu.">
+    <meta name="keywords" content="Tamil Nadu, Heritage, Museum, Virtual Tour, Tamil Culture, Architecture">
+    <title>தமிழ்நாடு மெய்நிகர் பாரம்பரிய அருங்காட்சியகம் | Tamil Nadu Virtual Museum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.2">
+    <link rel="stylesheet" href="quiz_style.css?v=1.0">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <h1>தமிழ்நாடு மெய்நிகர் பாரம்பரிய அருங்காட்சியகம்</h1>
+            <p>எங்கள் வரலாற்றை அறிந்து கொள்ளுங்கள்</p>
+        </div>
+        <img src="assets/tn_logo.png" alt="Tamil Nadu Government Logo" class="header-logo">
+        <img src="assets/cm_logo.png" alt="Chief Minister Logo" class="header-logo-right">
+        <nav>
+            <a href="index.html" class="nav-btn active" data-key="home">முகப்பு</a>
+            <a href="about.html" class="nav-btn" data-key="about">திட்டம் பற்றி</a>
+            <button id="quiz-btn-nav" class="nav-btn"
+                style="background:var(--gold); color:var(--nav-bg); border-color:white;">💡 Quiz</button>
+            <button id="lang-toggle" class="lang-btn">English</button>
+        </nav>
+    </header>
+
+    <main class="home-container">
+        <section class="hero">
+            <h2 data-key="hero_title">வரவேற்கிறோம்!</h2>
+            <p data-key="hero_desc">தமிழ்நாட்டின் புகழ்பெற்ற வரலாற்றுச் சின்னங்களை உங்கள் வகுப்பறையிலிருந்து
+                கண்டுகளியுங்கள்.</p>
+        </section>
+
+        <!-- District Filter Section -->
+        <section class="filter-section" style="text-align: center; margin-bottom: 20px;">
+            <label for="district-filter" style="font-size: 1.1rem; font-weight: bold; margin-right: 10px;"
+                data-key="filter_label">மாவட்டம் வாரியாகத் தேடுக:</label>
+            <select id="district-filter"
+                style="padding: 10px; font-size: 1rem; border-radius: 5px; border: 1px solid #ccc;">
+                <option value="all">அனைத்து மாவட்டங்களும் (All Districts)</option>
+                <!-- Types will be populated dynamically -->
+            </select>
+        </section>
+
+
+
+        <section class="places-grid" id="places-grid">
+            <!-- Places will be loaded dynamically or hardcoded here. Dynamic is cleaner for script.js structure -->
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section">
+            <h3 data-key="timeline_title" style="text-align: center; margin-bottom: 20px; color: var(--primary-color);">
+                வரலாற்றுக் காலக்கோடு (Historical Timeline)</h3>
+            <div class="timeline-container">
+                <input type="range" min="0" max="100" value="100" class="timeline-slider" id="timeline-slider"
+                    step="25">
+                <div class="timeline-labels">
+                    <span>சங்க காலம் (Sangam Era)</span>
+                    <span>பல்லவர் காலம் (Pallava Era)</span>
+                    <span>சோழர் காலம் (Chola Era)</span>
+                    <span>நாயக்கர் & நவீன காலம் (Nayak & Modern)</span>
+                    <span>அனைத்தும் (All)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map Section -->
+        <section class="map-section">
+            <h3 data-key="map_title" style="text-align: center; margin-bottom: 20px; color: var(--primary-color);">
+                தமிழ்நாடு பாரம்பரிய வரைபடம் (Heritage Map)</h3>
+            <div id="map"
+                style="height: 500px; width: 100%; border-radius: 15px; border: 2px solid var(--gold); z-index: 1;">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p data-key="footer">&copy; 2026 தமிழ்நாடு மெய்நிகர் அருங்காட்சியகம் | பள்ளி மாணவர்களுக்கான கல்வித் திட்டம்</p>
+    </footer>
+
+    <!-- AI Chatbot UI -->
+    <div class="ai-chatbot-container">
+        <div id="ai-chat-window" class="ai-chat-window">
+            <div class="ai-chat-header">
+                <h4 data-key="ai_guide_title">AI பாரம்பரிய வழிகாட்டி</h4>
+                <span id="ai-chat-close" class="ai-chat-close">&times;</span>
+            </div>
+            <div id="ai-chat-messages" class="ai-chat-messages">
+                <div class="message ai">வணக்கம்! நான் உங்கள் மெய்நிகர் வழிகாட்டி. தமிழ்நாட்டின் பாரம்பரியம் பற்றி
+                    ஏதேனும் கேட்க வேண்டுமா? (Hello! I am your AI guide. Ask me anything about Tamil Nadu heritage.)
+                </div>
+            </div>
+            <div class="ai-chat-input-area">
+                <input type="text" id="ai-chat-input" placeholder="கேள்வி கேளுங்கள்... (Ask a question...)">
+                <button id="ai-chat-send" class="ai-chat-send">➤</button>
+            </div>
+        </div>
+        <button id="ai-chat-toggle" class="ai-chat-btn" title="AI Heritage Guide">
+            <span>🤖</span>
+        </button>
+    </div>
+
+    <script src="script.js?v=1.2"></script>
+</body>
+
+</html>
